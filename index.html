@@ -1,45 +1,183 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Title</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nischal Jakhar Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-    body{
-        margin:0;
-    }
-    #camera{
-        height: 80px;
-    }
-    #videoContainer {
-        box-sizing: border-box;
-        height: 100vh;
-        overflow: hidden;
-        width: 100vw;
-
-    }
-
-
+/* VOICE everyday-occasion: a personal portfolio that tells stories, warm and confident
+   IDEA a picture-book shelf: each project is a story with a cover, a plot line and a moral (the result)
+   PICTURE the IPEDS-MCP story film large in the first screen; drawn result graphics on the other covers
+   COLOUR night indigo hero (#1b2340, the films' own sky), white below, lamp-yellow #ffcf6b + coral #d97757 accents
+   TYPE Sora 700 display + Inter text
+   LAYOUT laptop: title band over a wide film, then a 2-column shelf of stories; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10152b);--ink:light-dark(#141a2e,#eef1fb);--soft:light-dark(#5b6380,#a9b2d4);--card:light-dark(#f5f3ee,#182042);--line:light-dark(#e4e0d6,#2a3462);--night:#1b2340;--lamp:#ffcf6b;--coral:#d97757;--mint:#2e9e72}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+nav{background:var(--night);color:#eef1fb;padding:14px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+nav .name{font-family:Sora,sans-serif;font-weight:700;font-size:18px;text-decoration:none}
+nav .links{display:flex;flex-wrap:wrap;gap:6px 20px}
+nav .links a{text-decoration:none;opacity:.85;padding:10px 0}
+nav .links a:hover{opacity:1;text-decoration:underline}
+.hero{background:var(--night);color:#eef1fb;padding-top:clamp(20px,3vw,40px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:28px}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero h1 span{display:block;color:#a9b2d4;font-weight:600;font-size:.55em;letter-spacing:-.01em;margin-top:10px}
+.hero p{margin:0;color:#c9d0ee;font-size:17px;max-width:60ch}
+.film{position:relative;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #2f3b6e}
+.film video{width:100%;aspect-ratio:16/9;height:auto}
+.filmbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:18px}
+.filmbar .t{font-family:Sora,sans-serif;font-weight:700;font-size:20px}
+.filmbar .s{color:#a9b2d4;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.btn.solid{background:var(--lamp);color:#1b2340;border-color:var(--lamp)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+.btn svg{width:18px;height:18px}
+.shelf-head{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:28px}
+.shelf-head h2{font-size:clamp(28px,3.4vw,40px)}
+.shelf-head p{margin:0;color:var(--soft);max-width:56ch}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.cover{background:var(--night);color:#eef1fb;aspect-ratio:16/9;position:relative;overflow:hidden}
+.cover video,.cover>svg{position:absolute;inset:0;width:100%;height:100%}
+.body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.body h3{font-size:24px}
+.plot{margin:0;display:grid;gap:8px}
+.plot div{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px}
+.plot dt{font-weight:600;color:var(--soft);font-size:14px;padding-top:2px}
+.plot dd{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--coral) 14%,transparent);color:var(--ink)}
+.story .btns{margin-top:auto;padding-top:6px}
+.story .btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.result{font-family:Sora,sans-serif;font-weight:700;color:var(--coral)}
+footer{background:var(--night);color:#c9d0ee}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+footer h2{color:#eef1fb;font-size:clamp(24px,3vw,32px)}
+footer p{margin:6px 0 0}
+@media(max-width:900px){.hero .top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.shelf{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.plot div{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.anim{animation:none!important}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 </style>
 </head>
 <body>
-<div id="containerCamera">
+<nav><div class="wrap">
+  <a class="name" href="#top">Nischal Jakhar</a>
+  <div class="links"><a href="#stories">Projects</a><a href="https://github.com/NischalJakhar">GitHub</a></div>
+</div></nav>
 
-        <div id="videoContainer">
-            <video id="player" autoplay=""></video>
-        </div>
+<header class="hero band" id="top"><div class="wrap">
+  <div class="top">
+    <h1>AI projects, told as stories<span>Agents, MCP servers and machine learning by Nischal Jakhar</span></h1>
+    <p>Every project here starts with a person and a problem. Watch the short film to see who it helps and what it does, then read the code on GitHub.</p>
+  </div>
+  <div class="film">
+    <video id="feature" controls playsinline preload="metadata" poster="videos/ipeds-poster.jpg">
+      <source src="videos/ipeds-mcp-story.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="filmbar">
+    <div><div class="t">IPEDS-MCP · Maya's college list</div><div class="s">1 min 23 s, narrated, with captions</div></div>
+    <div class="btns">
+      <a class="btn solid" href="https://github.com/NischalJakhar/IPEDS-MCP"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>View the code</a>
+    </div>
+  </div>
+</div></header>
 
-        <img id="camera" src="img/camera.svg" onclick="capture();">
+<main class="band" id="stories"><div class="wrap">
+  <div class="shelf-head">
+    <h2>Four projects, four problems</h2>
+    <p>Each one has a short narrated film: who has the problem, what I built, and what happened.</p>
+  </div>
+  <div class="shelf" id="shelf"></div>
+</div></main>
 
-</div>
+<footer class="band"><div class="wrap">
+  <div><h2>Want to see more?</h2><p>All code, notebooks and run logs are public on GitHub.</p></div>
+  <div class="btns"><a class="btn solid" href="https://github.com/NischalJakhar">github.com/NischalJakhar</a></div>
+</div></footer>
 
-<section id="page1">
-    <canvas class="raised" id="canvas" style="display:none"></canvas>
-</section>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-<script src="script.js"></script>
+// cover art for each story (SVG, 640x360 viewBox, scales to fit)
+const covers={
+ipeds:`<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width="640" height="360" fill="#151b33"/>
+  <circle cx="140" cy="170" r="62" fill="#d97757"/>${[...Array(12)].map((_,k)=>{const a=k*Math.PI/6;return `<path d="M140 170 l${(Math.cos(a)*38).toFixed(1)} ${(Math.sin(a)*38).toFixed(1)}" stroke="#fff" stroke-width="9" stroke-linecap="round"/>`}).join('')}
+  <path d="M210 170 C 300 90, 360 250, 440 170" stroke="#7ee0b0" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <rect x="235" y="125" width="170" height="44" rx="22" fill="#7ee0b0"/><text x="320" y="154" font-size="20" font-weight="700" fill="#123" text-anchor="middle" font-family="Sora,sans-serif">IPEDS-MCP</text>
+  ${[2,1,0].map(k=>`<rect x="460" y="${110+k*40}" width="120" height="40" fill="#4f7cff"/><ellipse cx="520" cy="${150+k*40}" rx="60" ry="15" fill="#4f7cff"/><ellipse cx="520" cy="${110+k*40}" rx="60" ry="15" fill="#9fb6ff"/>`).join('')}
+  <text x="140" y="270" font-size="18" fill="#eef1fb" text-anchor="middle" font-family="Inter,sans-serif">Claude</text><text x="520" y="270" font-size="18" fill="#eef1fb" text-anchor="middle" font-family="Inter,sans-serif">IPEDS data</text></svg>`,
+pm:`<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width="640" height="360" fill="#203055"/>
+  <rect x="34" y="140" width="110" height="80" rx="10" fill="#fff"/>${[0,1,2,3].map(k=>`<rect x="50" y="${156+k*14}" width="${78-k*12}" height="6" rx="3" fill="#b9c2dd"/>`).join('')}
+  <text x="89" y="246" font-size="15" fill="#c9d0ee" text-anchor="middle" font-family="Inter,sans-serif">Product spec</text>
+  <path d="M150 180 H 212" stroke="#7ee0b0" stroke-width="5"/><circle cx="262" cy="180" r="48" fill="#d97757"/><text x="262" y="186" font-size="16" font-weight="700" fill="#fff" text-anchor="middle" font-family="Sora,sans-serif">Router</text>
+  ${[['Product mgr','user stories',70],['Program mgr','features',180],['Dev engineer','tasks',290]].map(([a,b,y])=>`<path d="M310 180 C 360 180, 360 ${y}, 400 ${y}" stroke="#7ee0b0" stroke-width="4" fill="none"/><rect x="400" y="${y-30}" width="200" height="60" rx="12" fill="#fff"/><text x="416" y="${y-5}" font-size="16" font-weight="700" fill="#203055" font-family="Sora,sans-serif">${a}</text><text x="416" y="${y+17}" font-size="14" fill="#5b6380" font-family="Inter,sans-serif">→ ${b} ✓ checked</text>`).join('')}</svg>`,
+cifar:`<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width="640" height="360" fill="#1d2b3a"/>
+  <text x="40" y="52" font-size="17" fill="#c9d0ee" font-family="Inter,sans-serif">Accuracy after each training epoch</text>
+  ${[56.6,66.1,69.4,73.0,75.2].map((v,k)=>{const x=60+k*110,h=(v-40)/45*230;return `<rect x="${x}" y="${310-h}" width="70" height="${h}" rx="6" fill="${k==4?'#ffcf6b':'#5f86c9'}"/><text x="${x+35}" y="${300-h}" font-size="17" font-weight="700" fill="#fff" text-anchor="middle" font-family="Sora,sans-serif">${v.toFixed(1)}%</text><text x="${x+35}" y="334" font-size="14" fill="#a9b2d4" text-anchor="middle" font-family="Inter,sans-serif">Epoch ${k+1}</text>`}).join('')}
+  <path d="M40 ${310-(70-40)/45*230} H 610" stroke="#7ee0b0" stroke-width="2" stroke-dasharray="6 6"/><text x="44" y="${302-(70-40)/45*230}" font-size="14" fill="#7ee0b0" text-anchor="start" font-family="Inter,sans-serif">70% target</text></svg>`,
+seg:`<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width="640" height="360" fill="#2a2440"/>
+  ${(()=>{let s=7,o='';const r=()=>(s=s*16807%2147483647)/2147483647;const C=[[150,120,'#5f86c9'],[290,90,'#d97757'],[430,130,'#7ee0b0'],[180,250,'#b48ce0'],[340,240,'#ffcf6b'],[490,250,'#e06f8b']];C.forEach(([cx,cy,c],i)=>{for(let k=0;k<34;k++){const a=r()*6.28,d=Math.sqrt(r())*52;o+=`<circle cx="${(cx+Math.cos(a)*d).toFixed(1)}" cy="${(cy+Math.sin(a)*d*0.8).toFixed(1)}" r="5" fill="${c}" opacity="${(i==1||i==4)?1:0.55}"/>`}});return o})()}
+  <text x="40" y="340" font-size="14" fill="#fff" font-family="Inter,sans-serif">Illustration: 6 segments</text>
+  <circle cx="290" cy="90" r="66" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 5"/><circle cx="340" cy="240" r="66" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 5"/>
+  <text x="590" y="340" font-size="14" fill="#fff" text-anchor="end" font-family="Inter,sans-serif">Circled: most like the customers</text></svg>`
+};
 
+const stories=[
+ {id:'ipeds',title:'IPEDS-MCP',video:'videos/ipeds-mcp-story.mp4',poster:'videos/ipeds-poster.jpg',
+  who:'Maya, a high school senior with twelve college tabs open and no straight numbers.',
+  built:'An MCP server that plugs the federal IPEDS college database into Claude, so anyone can ask about admissions, enrollment or graduation rates in plain English.',
+  result:'One question compares BU (14.4% admitted), Boston College (16.7%) and UMass Boston (80.8%) from official 2022 data.',
+  tags:['Python','Model Context Protocol','httpx','Render'],repo:'IPEDS-MCP'},
+ {id:'pm',title:'AI Project Manager Agents',video:'videos/pm-story.mp4',poster:'videos/pm-poster.jpg',
+  who:'A product team with a long spec for an Email Router and no plan yet.',
+  built:'A team of agents: one plans the steps, a router sends each step to a Product Manager, Program Manager or Dev Engineer agent, and an evaluation agent checks every answer before it is accepted.',
+  result:'The spec becomes user stories, grouped product features and engineering tasks with acceptance criteria.',
+  tags:['Python','OpenAI API','Embeddings routing','RAG'],repo:'PM_Agent_AI_2'},
+ {id:'cifar',title:'CIFAR-10 Image Classifier',video:'videos/cifar-story.mp4',poster:'videos/cifar-poster.jpg',
+  who:'A startup deciding whether to buy a vendor’s photo-recognition model (70% accurate) or build its own.',
+  built:'A PyTorch neural network trained on the CIFAR-10 dataset of 60,000 labelled 32×32 images.',
+  result:'70.98% accuracy on 10,000 unseen photos, above the vendor’s 70%, so the recommendation was to build in-house.',
+  tags:['Python','PyTorch','torchvision'],repo:'Image-Classifier-Neural-Networks'},
+ {id:'seg',title:'Customer Segmentation',video:'videos/seg-story.mp4',poster:'videos/seg-poster.jpg',
+  who:'A German mail-order company deciding who to send its next marketing campaign to.',
+  built:'An unsupervised pipeline over 891,211 people: cleaning and re-encoding 85 features, PCA down to 93 components (about 85% of the variance), then K-Means into 6 segments.',
+  result:'Customers are over-represented in two segments of older, financially careful people: the campaign’s best target.',
+  tags:['Python','pandas','scikit-learn','PCA','K-Means'],repo:'Clustering-Segments-for-German-Company'}
+];
+
+document.getElementById('shelf').innerHTML=stories.map(s=>`
+ <article class="story" id="${esc(s.id)}">
+  <div class="cover">${s.video?`<video controls playsinline preload="none" poster="${esc(s.poster)}" aria-label="${esc(s.title)} story film"><source src="${esc(s.video)}" type="video/mp4"></video>`:covers[s.id]}</div>
+  <div class="body">
+   <h3>${esc(s.title)}</h3>
+   <dl class="plot">
+    <div><dt>The problem</dt><dd>${esc(s.who)}</dd></div>
+    <div><dt>What I built</dt><dd>${esc(s.built)}</dd></div>
+    <div><dt>What happened</dt><dd>${esc(s.result)}</dd></div>
+   </dl>
+   <div class="tags">${s.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+   <div class="btns"><a class="btn solid" href="https://github.com/NischalJakhar/${esc(s.repo)}">View the code</a></div>
+  </div>
+ </article>`).join('');
+}
+</script>
 </body>
 </html>
