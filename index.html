@@ -8,148 +8,227 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday-occasion: a personal portfolio that tells stories, warm and confident
-   IDEA a picture-book shelf: each project is a story with a cover, a plot line and a moral (the result)
-   PICTURE the IPEDS-MCP story film large in the first screen; drawn result graphics on the other covers
-   COLOUR night indigo hero (#1b2340, the films' own sky), white below, lamp-yellow #ffcf6b + coral #d97757 accents
+/* VOICE personal portfolio: confident, warm, consulting-grade polish
+   IDEA a consultant's capabilities page: a short introduction, a client ribbon, then the work itself
+   PICTURE the project films, in a carousel that fills most of the first screen
+   COLOUR night indigo #1b2340 (the films' sky) for intro and nav, white below, lamp-yellow #ffcf6b + coral #d97757 accents
    TYPE Sora 700 display + Inter text
-   LAYOUT laptop: title band over a wide film, then a 2-column shelf of stories; phone: one column */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10152b);--ink:light-dark(#141a2e,#eef1fb);--soft:light-dark(#5b6380,#a9b2d4);--card:light-dark(#f5f3ee,#182042);--line:light-dark(#e4e0d6,#2a3462);--night:#1b2340;--lamp:#ffcf6b;--coral:#d97757;--mint:#2e9e72}
+   LAYOUT laptop: intro (~30%) with client ribbon, film carousel (~70%) in the first screen; phone: same order, compact */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10152b);--ink:light-dark(#141a2e,#eef1fb);--soft:light-dark(#5b6380,#a9b2d4);--card:light-dark(#f5f3ee,#182042);--line:light-dark(#e4e0d6,#2a3462);--night:#1b2340;--lamp:#ffcf6b;--coral:#d97757}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 img,video{max-width:100%;display:block}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
-nav{background:var(--night);color:#eef1fb;padding:14px max(5vw,16px)}
-nav .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+nav{background:var(--night);color:#eef1fb;padding:10px max(5vw,16px);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between}
 nav .name{font-family:Sora,sans-serif;font-weight:700;font-size:18px;text-decoration:none}
-nav .links{display:flex;flex-wrap:wrap;gap:6px 20px}
-nav .links a{text-decoration:none;opacity:.85;padding:10px 0}
-nav .links a:hover{opacity:1;text-decoration:underline}
-.hero{background:var(--night);color:#eef1fb;padding-top:clamp(20px,3vw,40px)}
-.hero .top{margin-bottom:28px}
-.hero h1{font-size:clamp(34px,5vw,52px)}
-.hero h1 span{display:block;color:#a9b2d4;font-weight:600;font-size:.55em;letter-spacing:-.01em;margin-top:10px}
-.hero p{margin:0;color:#c9d0ee;font-size:17px;max-width:60ch}
-.film{position:relative;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #2f3b6e}
-.film video{width:100%;aspect-ratio:16/9;height:auto}
-.filmbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:18px}
-.filmbar .t{font-family:Sora,sans-serif;font-weight:700;font-size:20px}
-.filmbar .s{color:#a9b2d4;font-size:15px}
+nav .links{display:flex;flex-wrap:wrap;gap:0 22px}
+nav .links a{text-decoration:none;opacity:.8;padding:10px 0;border-bottom:2px solid transparent}
+nav .links a:hover,nav .links a[aria-current=page]{opacity:1;border-bottom-color:var(--lamp)}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+
+/* intro */
+.intro{background:var(--night);color:#eef1fb;padding:clamp(18px,2.6vw,32px) max(5vw,16px) 0}
+.intro .row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px 48px;align-items:center}
+.intro h1{font-size:clamp(28px,3.6vw,44px)}
+.intro p{margin:10px 0 0;color:#c9d0ee;font-size:clamp(15px,1.3vw,17px);max-width:62ch}
+.intro p a{color:var(--lamp);font-weight:600;white-space:nowrap}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.facts div{border-left:2px solid #3a4780;padding-left:14px}
+.facts b{display:block;font-family:Sora,sans-serif;font-size:clamp(24px,2.6vw,34px);line-height:1.1;color:#fff}
+.facts span{font-size:13px;color:#a9b2d4}
+.ribbon{margin-top:clamp(12px,1.6vw,20px);border-top:1px solid #2f3b6e;display:flex;align-items:center;gap:20px;padding:8px 0}
+.ribbon .lab{flex:none;font-size:13px;color:#a9b2d4;white-space:nowrap}
+.marq{overflow:hidden;flex:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:0;width:max-content;animation:slide 48s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.logo{margin-right:44px;height:34px;display:flex;align-items:center;white-space:nowrap;font-family:Sora,sans-serif;font-weight:600;font-size:18px;color:#c9d0ee;opacity:.85}
+.logo img{height:28px;width:auto;filter:grayscale(1) brightness(1.8);opacity:.85}
+
+/* featured film carousel */
+.feat{padding-top:clamp(14px,1.6vw,22px);padding-bottom:clamp(20px,3vw,40px)}
+.fhead{display:flex;gap:10px 20px;align-items:center;margin-bottom:14px}
+.fhead .tabs{flex:1;margin:0;padding:0}
+.fhead h2{font-size:clamp(22px,2.2vw,28px)}
+.ctl{display:flex;gap:8px;align-items:center}
+.arrow{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;display:grid;place-items:center}
+.arrow:hover{border-color:var(--coral)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.tabs button{flex:none;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--soft);font:500 14px/1 Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--night);border-color:var(--night);color:#fff}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px}
+.car::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.slide .vid{background:#000;aspect-ratio:16/9;align-self:start}
+.slide video{width:100%;height:100%}
+.slide .info{padding:clamp(16px,2vw,28px);display:flex;flex-direction:column;gap:10px}
+.slide h3{font-size:clamp(20px,2vw,26px)}
+.slide p{margin:0}
+.slide .res{color:var(--soft);font-size:15px}
+.slide .btns{margin-top:auto}
+
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
-.btn.solid{background:var(--lamp);color:#1b2340;border-color:var(--lamp)}
-.btn:hover{filter:brightness(1.08)}
-.btn:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
-.btn svg{width:18px;height:18px}
-.filters{display:grid;gap:14px;margin-bottom:14px}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.lamp{background:var(--lamp);color:#1b2340;border-color:var(--lamp)}
+
+/* all projects */
+.all h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:18px}
+.filters{display:grid;gap:12px;margin-bottom:12px}
 .fgroup{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .flabel{font-weight:600;font-size:14px;color:var(--soft);width:7.5em;flex:none}
 .chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px/1 Inter,system-ui,sans-serif;cursor:pointer}
 .chip small{color:var(--soft);font-size:13px;margin-left:4px}
 .chip:hover{border-color:var(--coral)}
-.chip:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
 .chip[aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff}
 .chip[aria-pressed=true] small{color:#c9d0ee}
-.count{margin:0 0 24px;color:var(--soft);font-size:15px}
+.count{margin:0 0 22px;color:var(--soft);font-size:15px}
 .empty{grid-column:1/-1;color:var(--soft);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .cats{display:flex;flex-wrap:wrap;gap:6px}
 .cats span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:6px;background:color-mix(in srgb,var(--night) 10%,transparent);color:var(--ink)}
 .cats .ind{background:var(--night);color:#fff}
-@media(max-width:600px){.flabel{width:100%}}
 .shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .story{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.cover{background:var(--night);color:#eef1fb;aspect-ratio:16/9;position:relative;overflow:hidden}
-.cover video,.cover>svg{position:absolute;inset:0;width:100%;height:100%}
+.cover{background:var(--night);aspect-ratio:16/9;position:relative;overflow:hidden}
+.cover video{position:absolute;inset:0;width:100%;height:100%}
 .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
 .body h3{font-size:24px}
 .plot{margin:0;display:grid;gap:8px}
 .plot div{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px}
 .plot dt{font-weight:600;color:var(--soft);font-size:14px;padding-top:2px}
 .plot dd{margin:0}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--coral) 14%,transparent);color:var(--ink)}
 .story .btns{margin-top:auto;padding-top:6px}
-.story .btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.story.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
-.story.wide .cover{aspect-ratio:16/9;align-self:center;margin:18px 0 18px 18px;border-radius:12px}
-.result{font-family:Sora,sans-serif;font-weight:700;color:var(--coral)}
+
+/* about */
+.ahero{background:var(--night);color:#eef1fb}
+.ahero .row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 56px;align-items:start}
+.ahero h1{font-size:clamp(34px,4.6vw,52px);margin-bottom:16px}
+.ahero p{color:#c9d0ee;font-size:17px;margin:0 0 14px;max-width:62ch}
+.ahero .facts{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:6px}
+.sec h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:8px}
+.sec .lead{color:var(--soft);margin:0 0 22px;max-width:65ch}
+.tech{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tech div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.tech h3{font-size:18px;margin-bottom:12px}
+.tech ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tech li{font-size:14px;padding:5px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.clients{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.clients div{min-height:92px;display:grid;place-items:center;padding:14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;font-family:Sora,sans-serif;font-weight:600;font-size:17px;color:var(--soft)}
+.clients img{max-height:36px;width:auto;filter:grayscale(1);opacity:.8}
+.beyond{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.beyond div{border-top:3px solid var(--coral);padding-top:14px}
+.beyond h3{font-size:19px;margin-bottom:6px}
+.beyond p{margin:0;color:var(--soft)}
 footer{background:var(--night);color:#c9d0ee}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
-footer h2{color:#eef1fb;font-size:clamp(24px,3vw,32px)}
+footer h2{color:#eef1fb;font-size:clamp(22px,2.6vw,30px)}
 footer p{margin:6px 0 0}
-@media(max-width:900px){.hero .top{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.shelf{grid-template-columns:minmax(0,1fr)}.story.wide{display:flex}.story.wide .cover{margin:0;border-radius:0}}
+[hidden]{display:none!important}
+
+@media(max-width:1000px){.intro .row{grid-template-columns:minmax(0,1fr)}.intro .facts{display:none}.ahero .row{grid-template-columns:minmax(0,1fr)}.ahero .facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.fhead{flex-wrap:wrap}.fhead .tabs{order:3;flex:0 0 100%}.fhead .ctl{margin-left:auto}.slide{grid-template-columns:minmax(0,1fr)}.slide .info{gap:8px}.tech{grid-template-columns:minmax(0,1fr)}.beyond{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.shelf{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.flabel{width:100%}.ribbon .lab{display:none}.intro p .more{display:none}.slide .res{display:none}.fhead h2{font-size:20px}.ahero .facts{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.plot div{grid-template-columns:minmax(0,1fr);gap:0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.anim{animation:none!important}}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none;flex-wrap:wrap;width:auto;gap:12px 28px}.track .dup{display:none}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="name" href="#top">Nischal Jakhar</a>
-  <div class="links"><a href="#stories">Projects</a><a href="https://github.com/NischalJakhar">GitHub</a></div>
+  <a class="name" href="#home">Nischal Jakhar</a>
+  <div class="links"><a href="#home" data-view="home">AI portfolio</a><a href="#about" data-view="about">About</a><a href="https://github.com/NischalJakhar">GitHub</a></div>
 </div></nav>
 
-<header class="hero band" id="top"><div class="wrap">
-  <div class="top">
-    <h1>Hey, I’m Nischal Jakhar<span>Thanks for stopping by my AI portfolio.</span></h1>
-  </div>
-  <div class="film">
-    <video id="feature" controls playsinline preload="metadata" poster="videos/ipeds-poster.jpg">
-      <source src="videos/ipeds-mcp-story.mp4" type="video/mp4">
-    </video>
-  </div>
-  <div class="filmbar">
-    <div><div class="t">IPEDS-MCP · Maya's college list</div><div class="s">1 min 23 s, narrated, with captions</div></div>
-    <div class="btns">
-      <a class="btn solid" href="https://github.com/NischalJakhar/IPEDS-MCP"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>View the code</a>
+<div id="v-home">
+<header class="intro"><div class="wrap">
+  <div class="row">
+    <div>
+      <h1>Meet Nischal Jakhar</h1>
+      <p>MBA candidate at Babson College, building with AI and machine learning since 2016. A problem solver at heart, I’ve delivered products for Fortune 500 and global brands across the US, India, Australia and the UAE. <a class="more" href="#about">More about me →</a></p>
     </div>
+    <div class="facts">
+      <div><b>10+</b><span>years in AI &amp; ML</span></div>
+      <div><b id="nClients">17</b><span>clients served</span></div>
+      <div><b>4</b><span>countries</span></div>
+    </div>
+  </div>
+  <div class="ribbon">
+    <span class="lab">Products built for</span>
+    <div class="marq" aria-label="Clients"><div class="track" id="track"></div></div>
   </div>
 </div></header>
 
-<main class="band" id="stories"><div class="wrap">
+<section class="feat band" id="projects" aria-roledescription="carousel" aria-label="Project films"><div class="wrap">
+  <div class="fhead">
+    <h2>AI portfolio</h2>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="ctl"><button class="arrow" id="prev" type="button" aria-label="Previous project">←</button><button class="arrow" id="next" type="button" aria-label="Next project">→</button></div>
+  </div>
+  <div class="car" id="car"></div>
+</div></section>
+
+<main class="band all" id="all" style="padding-top:8px"><div class="wrap">
+  <h2>All projects</h2>
   <div class="filters" id="filters"></div>
   <p class="count" id="count" aria-live="polite"></p>
   <div class="shelf" id="shelf"></div>
 </div></main>
+</div>
+
+<div id="v-about" hidden>
+<header class="ahero band"><div class="wrap"><div class="row">
+  <div>
+    <h1>Meet Nischal</h1>
+    <p>I’m an MBA candidate at Babson College, and I’ve been working on AI and machine learning since 2016, when I was still an undergrad. That’s more than ten years of building ML and AI products.</p>
+    <p>Since then I’ve delivered work for Fortune 500 companies and global brands across the US, India, Australia and the UAE, and helped build personal brands and startups along the way. Different industries, different clients, the same approach: understand the problem, then solve it.</p>
+    <p>I’m genuinely excited about the AI revolution, and I spend my spare time building side projects, writing code, and hiking.</p>
+  </div>
+  <div class="facts">
+    <div><b>2016</b><span>started in AI &amp; ML, as an undergrad</span></div>
+    <div><b>17</b><span>clients, Fortune 500 and global brands</span></div>
+    <div><b>4 countries</b><span>US, India, Australia and the UAE</span></div>
+  </div>
+</div></div></header>
+
+<section class="band sec"><div class="wrap">
+  <h2>Clients</h2>
+  <p class="lead">Companies I’ve built products for, from retail and consumer brands to banking, healthcare, travel and manufacturing.</p>
+  <div class="clients" id="clientGrid"></div>
+</div></section>
+
+<section class="band sec" style="padding-top:0"><div class="wrap">
+  <h2>What I work with</h2>
+  <p class="lead">The tools and techniques behind the projects on this site.</p>
+  <div class="tech" id="tech"></div>
+</div></section>
+
+<section class="band sec" style="padding-top:0"><div class="wrap">
+  <h2>Beyond work</h2>
+  <div class="beyond">
+    <div><h3>Problem solver at heart</h3><p>Give me a messy problem in any industry and I’ll find the shape of it first, then build.</p></div>
+    <div><h3>Side projects</h3><p>Every project on this site started as something I wanted to learn, then build properly.</p></div>
+    <div><h3>Hiking</h3><p>When I’m not coding, I’m usually on a trail.</p></div>
+  </div>
+  <div class="btns" style="margin-top:28px"><a class="btn solid" href="#home">See the AI portfolio</a></div>
+</div></section>
+</div>
 
 <footer class="band"><div class="wrap">
   <div><h2>Want to see more?</h2><p>All code, notebooks and run logs are public on GitHub.</p></div>
-  <div class="btns"><a class="btn solid" href="https://github.com/NischalJakhar">github.com/NischalJakhar</a></div>
+  <div class="btns"><a class="btn lamp" href="https://github.com/NischalJakhar">github.com/NischalJakhar</a></div>
 </div></footer>
 
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-// cover art for each story (SVG, 640x360 viewBox, scales to fit)
-const covers={
-ipeds:`<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width="640" height="360" fill="#151b33"/>
-  <circle cx="140" cy="170" r="62" fill="#d97757"/>${[...Array(12)].map((_,k)=>{const a=k*Math.PI/6;return `<path d="M140 170 l${(Math.cos(a)*38).toFixed(1)} ${(Math.sin(a)*38).toFixed(1)}" stroke="#fff" stroke-width="9" stroke-linecap="round"/>`}).join('')}
-  <path d="M210 170 C 300 90, 360 250, 440 170" stroke="#7ee0b0" stroke-width="10" fill="none" stroke-linecap="round"/>
-  <rect x="235" y="125" width="170" height="44" rx="22" fill="#7ee0b0"/><text x="320" y="154" font-size="20" font-weight="700" fill="#123" text-anchor="middle" font-family="Sora,sans-serif">IPEDS-MCP</text>
-  ${[2,1,0].map(k=>`<rect x="460" y="${110+k*40}" width="120" height="40" fill="#4f7cff"/><ellipse cx="520" cy="${150+k*40}" rx="60" ry="15" fill="#4f7cff"/><ellipse cx="520" cy="${110+k*40}" rx="60" ry="15" fill="#9fb6ff"/>`).join('')}
-  <text x="140" y="270" font-size="18" fill="#eef1fb" text-anchor="middle" font-family="Inter,sans-serif">Claude</text><text x="520" y="270" font-size="18" fill="#eef1fb" text-anchor="middle" font-family="Inter,sans-serif">IPEDS data</text></svg>`,
-pm:`<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width="640" height="360" fill="#203055"/>
-  <rect x="34" y="140" width="110" height="80" rx="10" fill="#fff"/>${[0,1,2,3].map(k=>`<rect x="50" y="${156+k*14}" width="${78-k*12}" height="6" rx="3" fill="#b9c2dd"/>`).join('')}
-  <text x="89" y="246" font-size="15" fill="#c9d0ee" text-anchor="middle" font-family="Inter,sans-serif">Product spec</text>
-  <path d="M150 180 H 212" stroke="#7ee0b0" stroke-width="5"/><circle cx="262" cy="180" r="48" fill="#d97757"/><text x="262" y="186" font-size="16" font-weight="700" fill="#fff" text-anchor="middle" font-family="Sora,sans-serif">Router</text>
-  ${[['Product mgr','user stories',70],['Program mgr','features',180],['Dev engineer','tasks',290]].map(([a,b,y])=>`<path d="M310 180 C 360 180, 360 ${y}, 400 ${y}" stroke="#7ee0b0" stroke-width="4" fill="none"/><rect x="400" y="${y-30}" width="200" height="60" rx="12" fill="#fff"/><text x="416" y="${y-5}" font-size="16" font-weight="700" fill="#203055" font-family="Sora,sans-serif">${a}</text><text x="416" y="${y+17}" font-size="14" fill="#5b6380" font-family="Inter,sans-serif">→ ${b} ✓ checked</text>`).join('')}</svg>`,
-cifar:`<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width="640" height="360" fill="#1d2b3a"/>
-  <text x="40" y="52" font-size="17" fill="#c9d0ee" font-family="Inter,sans-serif">Accuracy after each training epoch</text>
-  ${[56.6,66.1,69.4,73.0,75.2].map((v,k)=>{const x=60+k*110,h=(v-40)/45*230;return `<rect x="${x}" y="${310-h}" width="70" height="${h}" rx="6" fill="${k==4?'#ffcf6b':'#5f86c9'}"/><text x="${x+35}" y="${300-h}" font-size="17" font-weight="700" fill="#fff" text-anchor="middle" font-family="Sora,sans-serif">${v.toFixed(1)}%</text><text x="${x+35}" y="334" font-size="14" fill="#a9b2d4" text-anchor="middle" font-family="Inter,sans-serif">Epoch ${k+1}</text>`}).join('')}
-  <path d="M40 ${310-(70-40)/45*230} H 610" stroke="#7ee0b0" stroke-width="2" stroke-dasharray="6 6"/><text x="44" y="${302-(70-40)/45*230}" font-size="14" fill="#7ee0b0" text-anchor="start" font-family="Inter,sans-serif">70% target</text></svg>`,
-seg:`<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width="640" height="360" fill="#2a2440"/>
-  ${(()=>{let s=7,o='';const r=()=>(s=s*16807%2147483647)/2147483647;const C=[[150,120,'#5f86c9'],[290,90,'#d97757'],[430,130,'#7ee0b0'],[180,250,'#b48ce0'],[340,240,'#ffcf6b'],[490,250,'#e06f8b']];C.forEach(([cx,cy,c],i)=>{for(let k=0;k<34;k++){const a=r()*6.28,d=Math.sqrt(r())*52;o+=`<circle cx="${(cx+Math.cos(a)*d).toFixed(1)}" cy="${(cy+Math.sin(a)*d*0.8).toFixed(1)}" r="5" fill="${c}" opacity="${(i==1||i==4)?1:0.55}"/>`}});return o})()}
-  <text x="40" y="340" font-size="14" fill="#fff" font-family="Inter,sans-serif">Illustration: 6 segments</text>
-  <circle cx="290" cy="90" r="66" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 5"/><circle cx="340" cy="240" r="66" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 5"/>
-  <text x="590" y="340" font-size="14" fill="#fff" text-anchor="end" font-family="Inter,sans-serif">Circled: most like the customers</text></svg>`
-};
 
 const stories=[
  {id:'genai',title:'Teaching an LLM a New Skill',video:'videos/genai-story.mp4',poster:'videos/genai-poster.jpg',
@@ -184,19 +263,51 @@ const stories=[
   tags:['Python','pandas','scikit-learn','PCA','K-Means'],repo:'Clustering-Segments-for-German-Company',industry:'Marketing & retail',ai:['Classic ML']}
 ];
 
+const clients=[['Harman','harman'],['Amazon','amazon'],['Coles','coles'],['Rite Aid','riteaid'],['Citigroup','citigroup'],['NCLH','nclh'],['Babson College','babson'],['UBS','ubs'],['Emirates Global Aluminium','ega'],['Bristol Myers Squibb','bms'],['Asian Paints','asianpaints'],['Taneira','taneira'],['Maruti Suzuki','marutisuzuki'],['Tanishq','tanishq'],['RxSense','rxsense'],['JBL','jbl'],['Harman Kardon','harmankardon']];
+const tech=[
+ ['Generative AI & agents',['OpenAI API','AI agents','RAG','ChromaDB','Model Context Protocol','LLM fine-tuning','LoRA','GRPO','Unsloth','TRL','vLLM','RAGAS']],
+ ['Machine learning & data',['PyTorch','torchvision','scikit-learn','pandas','NumPy','CNNs','PCA','K-Means','Embeddings']],
+ ['Apps & delivery',['Python','Streamlit','JavaScript','Node.js','Express','HTML & CSS','Git','Render']]];
+
+/* client ribbon + grid: name wordmarks; a file at logos/<slug>.svg or .png replaces the wordmark */
+const word=c=>`<span class="logo" data-logo="${c[1]}">${esc(c[0])}</span>`;
+const items=clients.map(word).join('');
+document.getElementById('track').innerHTML=items+`<span class="dup" style="display:contents" aria-hidden="true">${items}</span>`;
+document.getElementById('clientGrid').innerHTML=clients.map(c=>`<div data-logo="${c[1]}">${esc(c[0])}</div>`).join('');
+document.getElementById('nClients').textContent=clients.length;
+clients.forEach(([name,slug])=>{const tryExt=exts=>{if(!exts.length)return;const im=new Image();im.onload=()=>document.querySelectorAll(`[data-logo="${slug}"]`).forEach(el=>{el.innerHTML='';const i=new Image();i.src=im.src;i.alt=name;el.appendChild(i)});im.onerror=()=>tryExt(exts.slice(1));im.src=`logos/${slug}.${exts[0]}`};tryExt(['svg','png'])});
+document.getElementById('tech').innerHTML=tech.map(([h,l])=>`<div><h3>${esc(h)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+/* featured carousel */
+const car=document.getElementById('car'), tabs=document.getElementById('tabs');
+car.innerHTML=stories.map((s,i)=>`<article class="slide" id="slide-${esc(s.id)}" aria-label="${i+1} of ${stories.length}: ${esc(s.title)}">
+  <div class="vid"><video controls playsinline preload="${i===0?'metadata':'none'}" poster="${esc(s.poster)}" aria-label="${esc(s.title)} story film"><source src="${esc(s.video)}" type="video/mp4"></video></div>
+  <div class="info"><div class="cats"><span class="ind">${esc(s.industry)}</span>${s.ai.map(a=>`<span>${esc(a)}</span>`).join('')}</div>
+   <h3>${esc(s.title)}</h3><p>${esc(s.who)}</p><p class="res">${esc(s.result)}</p>
+   <div class="btns"><a class="btn solid" href="https://github.com/NischalJakhar/${esc(s.repo)}">View the code</a><a class="btn" href="#card-${esc(s.id)}" data-jump="${esc(s.id)}">Details</a></div></div></article>`).join('');
+tabs.innerHTML=stories.map((s,i)=>`<button type="button" role="tab" data-i="${i}" aria-selected="${i===0}">${esc(s.title)}</button>`).join('');
+let cur=0;
+const go=i=>{cur=(i+stories.length)%stories.length;car.scrollTo({left:car.clientWidth*cur,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+const mark=()=>{const i=Math.round(car.scrollLeft/Math.max(1,car.clientWidth));if(i!==cur){car.querySelectorAll('video').forEach(v=>v.pause());}cur=i;tabs.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-selected',k===i));const t=tabs.children[i];if(t)tabs.scrollTo({left:t.offsetLeft-tabs.clientWidth/2+t.clientWidth/2,behavior:'smooth'})};
+let st;car.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(mark,80)});
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+document.getElementById('projects').addEventListener('keydown',e=>{if(e.target.tagName==='VIDEO')return;if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}});
+const ro=new ResizeObserver(()=>{car.scrollLeft=car.clientWidth*cur});ro.observe(car);
+
+/* all projects with filters */
 const groups={ai:'Type of AI',industry:'Industry'};
 const opts={ai:[...new Set(stories.flatMap(s=>s.ai))],industry:[...new Set(stories.map(s=>s.industry))]};
 const sel={ai:'All',industry:'All'};
-try{const h=location.hash.slice(1);if(h.startsWith('f-')){const v=decodeURIComponent(h.slice(2));for(const g in opts)if(opts[g].includes(v))sel[g]=v}}catch(e){}
 const fil=document.getElementById('filters'), shelf=document.getElementById('shelf'), count=document.getElementById('count');
 const match=s=>(sel.ai==='All'||s.ai.includes(sel.ai))&&(sel.industry==='All'||s.industry===sel.industry);
 function render(){
  fil.innerHTML=Object.keys(groups).map(g=>`<div class="fgroup" role="group" aria-label="${groups[g]}"><span class="flabel">${groups[g]}</span>${['All',...opts[g]].map(v=>{const n=v==='All'?stories.length:stories.filter(s=>g==='ai'?s.ai.includes(v):s.industry===v).length;return `<button class="chip" type="button" data-g="${g}" data-v="${esc(v)}" aria-pressed="${sel[g]===v}">${esc(v)} <small>${n}</small></button>`}).join('')}</div>`).join('');
  const list=stories.filter(match);
  count.textContent=list.length===stories.length?`All ${stories.length} projects`:`Showing ${list.length} of ${stories.length} projects`;
- shelf.innerHTML=list.length?list.map((s,i)=>`
- <article class="story${i===0&&list.length%2?' wide':''}" id="${esc(s.id)}">
-  <div class="cover">${s.video?`<video controls playsinline preload="none" poster="${esc(s.poster)}" aria-label="${esc(s.title)} story film"><source src="${esc(s.video)}" type="video/mp4"></video>`:covers[s.id]}</div>
+ shelf.innerHTML=list.length?list.map(s=>`
+ <article class="story" id="card-${esc(s.id)}">
+  <div class="cover"><video controls playsinline preload="none" poster="${esc(s.poster)}" aria-label="${esc(s.title)} story film"><source src="${esc(s.video)}" type="video/mp4"></video></div>
   <div class="body">
    <div class="cats"><span class="ind">${esc(s.industry)}</span>${s.ai.map(a=>`<span>${esc(a)}</span>`).join('')}</div>
    <h3>${esc(s.title)}</h3>
@@ -213,6 +324,15 @@ function render(){
 fil.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sel[b.dataset.g]=b.dataset.v;render();});
 shelf.addEventListener('click',e=>{if(e.target.closest('[data-reset]')){sel.ai='All';sel.industry='All';render();}});
 render();
+car.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a)return;e.preventDefault();sel.ai='All';sel.industry='All';render();document.getElementById('card-'+a.dataset.jump)?.scrollIntoView({behavior:'smooth'})});
+
+/* views: #about shows About, anything else shows the portfolio */
+const vh=document.getElementById('v-home'), va=document.getElementById('v-about');
+function route(){const about=location.hash==='#about';vh.hidden=about;va.hidden=!about;
+ document.querySelectorAll('nav [data-view]').forEach(a=>{if(a.dataset.view===(about?'about':'home'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(about||location.hash==='#home'||!location.hash)window.scrollTo(0,0);
+ if(about)vh.querySelectorAll('video').forEach(v=>v.pause());else requestAnimationFrame(()=>{car.scrollLeft=car.clientWidth*cur});}
+addEventListener('hashchange',route);route();
 }
 </script>
 </body>
