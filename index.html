@@ -48,8 +48,9 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(-
 .track{display:flex;gap:0;width:max-content;animation:slide 48s linear infinite}
 .marq:hover .track{animation-play-state:paused}
 @keyframes slide{to{transform:translateX(-50%)}}
-.logo{margin-right:44px;height:34px;display:flex;align-items:center;white-space:nowrap;font-family:Sora,sans-serif;font-weight:600;font-size:18px;color:#c9d0ee;opacity:.85}
-.logo img{height:28px;width:auto;filter:grayscale(1) brightness(1.8);opacity:.85}
+.logo{margin-right:56px;height:44px;display:flex;align-items:center;white-space:nowrap;font-family:Sora,sans-serif;font-weight:600;font-size:18px;color:#c9d0ee;opacity:.8;transition:opacity .2s}
+.logo:hover{opacity:1}
+.logo img{height:var(--h,28px);width:auto;max-width:none}
 
 /* featured film carousel */
 .feat{padding-top:clamp(14px,1.6vw,22px);padding-bottom:clamp(20px,3vw,40px)}
@@ -122,7 +123,9 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(-
 .tech li{font-size:14px;padding:5px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
 .clients{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .clients div{min-height:92px;display:grid;place-items:center;padding:14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;font-family:Sora,sans-serif;font-weight:600;font-size:17px;color:var(--soft)}
-.clients img{max-height:36px;width:auto;filter:grayscale(1);opacity:.8}
+.clients img{height:calc(var(--h,28px) * 1.15);width:auto;max-width:100%;object-fit:contain;filter:brightness(0);opacity:.55}
+:root[data-theme=dark] .clients img{filter:none;opacity:.8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .clients img{filter:none;opacity:.8}}
 .beyond{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .beyond div{border-top:3px solid var(--coral);padding-top:14px}
 .beyond h3{font-size:19px;margin-bottom:6px}
@@ -193,7 +196,7 @@ footer p{margin:6px 0 0}
   </div>
   <div class="facts">
     <div><b>2016</b><span>started in AI &amp; ML, as an undergrad</span></div>
-    <div><b>17</b><span>clients, Fortune 500 and global brands</span></div>
+    <div><b id="nClients2">17</b><span>clients, Fortune 500 and global brands</span></div>
     <div><b>4 countries</b><span>US, India, Australia and the UAE</span></div>
   </div>
 </div></div></header>
@@ -263,7 +266,7 @@ const stories=[
   tags:['Python','pandas','scikit-learn','PCA','K-Means'],repo:'Clustering-Segments-for-German-Company',industry:'Marketing & retail',ai:['Classic ML']}
 ];
 
-const clients=[['Harman','harman'],['Amazon','amazon'],['Coles','coles'],['Rite Aid','riteaid'],['Citigroup','citigroup'],['NCLH','nclh'],['Babson College','babson'],['UBS','ubs'],['Emirates Global Aluminium','ega'],['Bristol Myers Squibb','bms'],['Asian Paints','asianpaints'],['Taneira','taneira'],['Maruti Suzuki','marutisuzuki'],['Tanishq','tanishq'],['RxSense','rxsense'],['JBL','jbl'],['Harman Kardon','harmankardon']];
+const clients=[['Harman','harman'],['Amazon','amazon'],['Coles','coles'],['Rite Aid','riteaid'],['Citigroup','citigroup'],['NCLH','nclh'],['Babson College','babson'],['UBS','ubs'],['Emirates Global Aluminium','ega'],['Bristol Myers Squibb','bms'],['Asian Paints','asianpaints'],['Taneira','taneira'],['Maruti Suzuki','marutisuzuki'],['Tanishq','tanishq'],['RxSense','rxsense'],['JBL','jbl'],['Harman Kardon','harmankardon'],['Infinity by Harman','infinity']];
 const tech=[
  ['Generative AI & agents',['OpenAI API','AI agents','RAG','ChromaDB','Model Context Protocol','LLM fine-tuning','LoRA','GRPO','Unsloth','TRL','vLLM','RAGAS']],
  ['Machine learning & data',['PyTorch','torchvision','scikit-learn','pandas','NumPy','CNNs','PCA','K-Means','Embeddings']],
@@ -274,8 +277,8 @@ const word=c=>`<span class="logo" data-logo="${c[1]}">${esc(c[0])}</span>`;
 const items=clients.map(word).join('');
 document.getElementById('track').innerHTML=items+`<span class="dup" style="display:contents" aria-hidden="true">${items}</span>`;
 document.getElementById('clientGrid').innerHTML=clients.map(c=>`<div data-logo="${c[1]}">${esc(c[0])}</div>`).join('');
-document.getElementById('nClients').textContent=clients.length;
-clients.forEach(([name,slug])=>{const tryExt=exts=>{if(!exts.length)return;const im=new Image();im.onload=()=>document.querySelectorAll(`[data-logo="${slug}"]`).forEach(el=>{el.innerHTML='';const i=new Image();i.src=im.src;i.alt=name;el.appendChild(i)});im.onerror=()=>tryExt(exts.slice(1));im.src=`logos/${slug}.${exts[0]}`};tryExt(['svg','png'])});
+document.getElementById('nClients').textContent=clients.length;document.getElementById('nClients2').textContent=clients.length;
+clients.forEach(([name,slug])=>{const tryExt=exts=>{if(!exts.length)return;const im=new Image();im.onload=()=>{const r=im.naturalWidth/im.naturalHeight,h=Math.max(18,Math.min(40,46/Math.pow(r,0.5)));document.querySelectorAll(`[data-logo="${slug}"]`).forEach(el=>{el.innerHTML='';const i=new Image();i.src=im.src;i.alt=name;i.style.setProperty('--h',h.toFixed(1)+'px');el.appendChild(i)})};im.onerror=()=>tryExt(exts.slice(1));im.src=`logos/${slug}.${exts[0]}`};tryExt(['png'])});
 document.getElementById('tech').innerHTML=tech.map(([h,l])=>`<div><h3>${esc(h)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
 /* featured carousel */
