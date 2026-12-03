@@ -31,7 +31,7 @@ nav .links{display:flex;flex-wrap:wrap;gap:6px 20px}
 nav .links a{text-decoration:none;opacity:.85;padding:10px 0}
 nav .links a:hover{opacity:1;text-decoration:underline}
 .hero{background:var(--night);color:#eef1fb;padding-top:clamp(20px,3vw,40px)}
-.hero .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:28px}
+.hero .top{margin-bottom:28px}
 .hero h1{font-size:clamp(34px,5vw,52px)}
 .hero h1 span{display:block;color:#a9b2d4;font-weight:600;font-size:.55em;letter-spacing:-.01em;margin-top:10px}
 .hero p{margin:0;color:#c9d0ee;font-size:17px;max-width:60ch}
@@ -46,9 +46,21 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 .btn:hover{filter:brightness(1.08)}
 .btn:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
 .btn svg{width:18px;height:18px}
-.shelf-head{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:28px}
-.shelf-head h2{font-size:clamp(28px,3.4vw,40px)}
-.shelf-head p{margin:0;color:var(--soft);max-width:56ch}
+.filters{display:grid;gap:14px;margin-bottom:14px}
+.fgroup{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flabel{font-weight:600;font-size:14px;color:var(--soft);width:7.5em;flex:none}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.chip small{color:var(--soft);font-size:13px;margin-left:4px}
+.chip:hover{border-color:var(--coral)}
+.chip:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.chip[aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff}
+.chip[aria-pressed=true] small{color:#c9d0ee}
+.count{margin:0 0 24px;color:var(--soft);font-size:15px}
+.empty{grid-column:1/-1;color:var(--soft);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cats{display:flex;flex-wrap:wrap;gap:6px}
+.cats span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:6px;background:color-mix(in srgb,var(--night) 10%,transparent);color:var(--ink)}
+.cats .ind{background:var(--night);color:#fff}
+@media(max-width:600px){.flabel{width:100%}}
 .shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .story{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .cover{background:var(--night);color:#eef1fb;aspect-ratio:16/9;position:relative;overflow:hidden}
@@ -86,7 +98,6 @@ footer p{margin:6px 0 0}
 <header class="hero band" id="top"><div class="wrap">
   <div class="top">
     <h1>Hey, I’m Nischal Jakhar<span>Thanks for stopping by my AI portfolio.</span></h1>
-    <p>Every project here starts with a person and a problem. Watch the short film to see who it helps and what it does, then read the code on GitHub.</p>
   </div>
   <div class="film">
     <video id="feature" controls playsinline preload="metadata" poster="videos/ipeds-poster.jpg">
@@ -102,10 +113,8 @@ footer p{margin:6px 0 0}
 </div></header>
 
 <main class="band" id="stories"><div class="wrap">
-  <div class="shelf-head">
-    <h2>Five projects, five problems</h2>
-    <p>Each one has a short narrated film: who has the problem, what I built, and what happened.</p>
-  </div>
+  <div class="filters" id="filters"></div>
+  <p class="count" id="count" aria-live="polite"></p>
   <div class="shelf" id="shelf"></div>
 </div></main>
 
@@ -147,33 +156,44 @@ const stories=[
   who:'Priya, a space museum guide who needs real answers about Apollo 13, buried in thousands of pages of NASA records.',
   built:'A RAG agent over 12 NASA mission files from Apollo 11, Apollo 13 and Challenger: 17,922 chunks embedded into ChromaDB, retrieval with a mission filter, answers from GPT-4.1-mini with sources, and live RAGAS grading in a Streamlit chat.',
   result:'Answers cite their sources and averaged 0.82 faithfulness and 0.80 relevancy on an 8-question test set.',
-  tags:['Python','ChromaDB','OpenAI','RAGAS','Streamlit'],repo:'NASA-Mission-Intelligence-AI-Agent'},
+  tags:['Python','ChromaDB','OpenAI','RAGAS','Streamlit'],repo:'NASA-Mission-Intelligence-AI-Agent',industry:'Space & research',ai:['AI agents', 'RAG']},
  {id:'ipeds',title:'IPEDS-MCP',video:'videos/ipeds-mcp-story.mp4',poster:'videos/ipeds-poster.jpg',
   who:'Maya, a high school senior with twelve college tabs open and no straight numbers.',
   built:'An MCP server that plugs the federal IPEDS college database into Claude, so anyone can ask about admissions, enrollment or graduation rates in plain English.',
   result:'One question compares BU (14.4% admitted), Boston College (16.7%) and UMass Boston (80.8%) from official 2022 data.',
-  tags:['Python','Model Context Protocol','httpx','Render'],repo:'IPEDS-MCP'},
+  tags:['Python','Model Context Protocol','httpx','Render'],repo:'IPEDS-MCP',industry:'Education',ai:['AI agents']},
  {id:'pm',title:'AI Project Manager Agents',video:'videos/pm-story.mp4',poster:'videos/pm-poster.jpg',
   who:'A product team with a long spec for an Email Router and no plan yet.',
   built:'A team of agents: one plans the steps, a router sends each step to a Product Manager, Program Manager or Dev Engineer agent, and an evaluation agent checks every answer before it is accepted.',
   result:'The spec becomes user stories, grouped product features and engineering tasks with acceptance criteria.',
-  tags:['Python','OpenAI API','Embeddings routing','RAG'],repo:'PM_Agent_AI_2'},
+  tags:['Python','OpenAI API','Embeddings routing','RAG'],repo:'PM_Agent_AI_2',industry:'Software & product',ai:['AI agents', 'RAG']},
  {id:'cifar',title:'CIFAR-10 Image Classifier',video:'videos/cifar-story.mp4',poster:'videos/cifar-poster.jpg',
   who:'A startup deciding whether to buy a vendor’s photo-recognition model (70% accurate) or build its own.',
   built:'A PyTorch neural network trained on the CIFAR-10 dataset of 60,000 labelled 32×32 images.',
   result:'70.98% accuracy on 10,000 unseen photos, above the vendor’s 70%, so the recommendation was to build in-house.',
-  tags:['Python','PyTorch','torchvision'],repo:'Image-Classifier-Neural-Networks'},
+  tags:['Python','PyTorch','torchvision'],repo:'Image-Classifier-Neural-Networks',industry:'Tech startups',ai:['Deep learning']},
  {id:'seg',title:'Customer Segmentation',video:'videos/seg-story.mp4',poster:'videos/seg-poster.jpg',
   who:'A German mail-order company deciding who to send its next marketing campaign to.',
   built:'An unsupervised pipeline over 891,211 people: cleaning and re-encoding 85 features, PCA down to 93 components (about 85% of the variance), then K-Means into 6 segments.',
   result:'Customers are over-represented in two segments of older, financially careful people: the campaign’s best target.',
-  tags:['Python','pandas','scikit-learn','PCA','K-Means'],repo:'Clustering-Segments-for-German-Company'}
+  tags:['Python','pandas','scikit-learn','PCA','K-Means'],repo:'Clustering-Segments-for-German-Company',industry:'Marketing & retail',ai:['Classic ML']}
 ];
 
-document.getElementById('shelf').innerHTML=stories.map((s,i)=>`
- <article class="story${i===0&&stories.length%2?' wide':''}" id="${esc(s.id)}">
+const groups={ai:'Type of AI',industry:'Industry'};
+const opts={ai:[...new Set(stories.flatMap(s=>s.ai))],industry:[...new Set(stories.map(s=>s.industry))]};
+const sel={ai:'All',industry:'All'};
+try{const h=location.hash.slice(1);if(h.startsWith('f-')){const v=decodeURIComponent(h.slice(2));for(const g in opts)if(opts[g].includes(v))sel[g]=v}}catch(e){}
+const fil=document.getElementById('filters'), shelf=document.getElementById('shelf'), count=document.getElementById('count');
+const match=s=>(sel.ai==='All'||s.ai.includes(sel.ai))&&(sel.industry==='All'||s.industry===sel.industry);
+function render(){
+ fil.innerHTML=Object.keys(groups).map(g=>`<div class="fgroup" role="group" aria-label="${groups[g]}"><span class="flabel">${groups[g]}</span>${['All',...opts[g]].map(v=>{const n=v==='All'?stories.length:stories.filter(s=>g==='ai'?s.ai.includes(v):s.industry===v).length;return `<button class="chip" type="button" data-g="${g}" data-v="${esc(v)}" aria-pressed="${sel[g]===v}">${esc(v)} <small>${n}</small></button>`}).join('')}</div>`).join('');
+ const list=stories.filter(match);
+ count.textContent=list.length===stories.length?`All ${stories.length} projects`:`Showing ${list.length} of ${stories.length} projects`;
+ shelf.innerHTML=list.length?list.map((s,i)=>`
+ <article class="story${i===0&&list.length%2?' wide':''}" id="${esc(s.id)}">
   <div class="cover">${s.video?`<video controls playsinline preload="none" poster="${esc(s.poster)}" aria-label="${esc(s.title)} story film"><source src="${esc(s.video)}" type="video/mp4"></video>`:covers[s.id]}</div>
   <div class="body">
+   <div class="cats"><span class="ind">${esc(s.industry)}</span>${s.ai.map(a=>`<span>${esc(a)}</span>`).join('')}</div>
    <h3>${esc(s.title)}</h3>
    <dl class="plot">
     <div><dt>The problem</dt><dd>${esc(s.who)}</dd></div>
@@ -183,7 +203,11 @@ document.getElementById('shelf').innerHTML=stories.map((s,i)=>`
    <div class="tags">${s.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
    <div class="btns"><a class="btn solid" href="https://github.com/NischalJakhar/${esc(s.repo)}">View the code</a></div>
   </div>
- </article>`).join('');
+ </article>`).join(''):'<p class="empty">No project matches both filters. <button class="chip" type="button" data-reset="1">Clear filters</button></p>';
+}
+fil.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sel[b.dataset.g]=b.dataset.v;render();});
+shelf.addEventListener('click',e=>{if(e.target.closest('[data-reset]')){sel.ai='All';sel.industry='All';render();}});
+render();
 }
 </script>
 </body>
