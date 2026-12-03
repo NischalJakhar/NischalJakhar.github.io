@@ -63,13 +63,15 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 .tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--coral) 14%,transparent);color:var(--ink)}
 .story .btns{margin-top:auto;padding-top:6px}
 .story .btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.story.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.story.wide .cover{aspect-ratio:16/9;align-self:center;margin:18px 0 18px 18px;border-radius:12px}
 .result{font-family:Sora,sans-serif;font-weight:700;color:var(--coral)}
 footer{background:var(--night);color:#c9d0ee}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
 footer h2{color:#eef1fb;font-size:clamp(24px,3vw,32px)}
 footer p{margin:6px 0 0}
 @media(max-width:900px){.hero .top{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.shelf{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.shelf{grid-template-columns:minmax(0,1fr)}.story.wide{display:flex}.story.wide .cover{margin:0;border-radius:0}}
 @media(max-width:420px){.plot div{grid-template-columns:minmax(0,1fr);gap:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.anim{animation:none!important}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -101,7 +103,7 @@ footer p{margin:6px 0 0}
 
 <main class="band" id="stories"><div class="wrap">
   <div class="shelf-head">
-    <h2>Four projects, four problems</h2>
+    <h2>Five projects, five problems</h2>
     <p>Each one has a short narrated film: who has the problem, what I built, and what happened.</p>
   </div>
   <div class="shelf" id="shelf"></div>
@@ -141,6 +143,11 @@ seg:`<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width
 };
 
 const stories=[
+ {id:'nasa',title:'NASA Mission Intelligence Agent',video:'videos/nasa-story.mp4',poster:'videos/nasa-poster.jpg',
+  who:'Priya, a space museum guide who needs real answers about Apollo 13, buried in thousands of pages of NASA records.',
+  built:'A RAG agent over 12 NASA mission files from Apollo 11, Apollo 13 and Challenger: 17,922 chunks embedded into ChromaDB, retrieval with a mission filter, answers from GPT-4.1-mini with sources, and live RAGAS grading in a Streamlit chat.',
+  result:'Answers cite their sources and averaged 0.82 faithfulness and 0.80 relevancy on an 8-question test set.',
+  tags:['Python','ChromaDB','OpenAI','RAGAS','Streamlit'],repo:'NASA-Mission-Intelligence-AI-Agent'},
  {id:'ipeds',title:'IPEDS-MCP',video:'videos/ipeds-mcp-story.mp4',poster:'videos/ipeds-poster.jpg',
   who:'Maya, a high school senior with twelve college tabs open and no straight numbers.',
   built:'An MCP server that plugs the federal IPEDS college database into Claude, so anyone can ask about admissions, enrollment or graduation rates in plain English.',
@@ -163,8 +170,8 @@ const stories=[
   tags:['Python','pandas','scikit-learn','PCA','K-Means'],repo:'Clustering-Segments-for-German-Company'}
 ];
 
-document.getElementById('shelf').innerHTML=stories.map(s=>`
- <article class="story" id="${esc(s.id)}">
+document.getElementById('shelf').innerHTML=stories.map((s,i)=>`
+ <article class="story${i===0&&stories.length%2?' wide':''}" id="${esc(s.id)}">
   <div class="cover">${s.video?`<video controls playsinline preload="none" poster="${esc(s.poster)}" aria-label="${esc(s.title)} story film"><source src="${esc(s.video)}" type="video/mp4"></video>`:covers[s.id]}</div>
   <div class="body">
    <h3>${esc(s.title)}</h3>

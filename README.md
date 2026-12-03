@@ -4,6 +4,7 @@ Portfolio site for Nischal Jakhar's AI projects, live at https://nischaljakhar.g
 
 Each project has a short narrated story film in `videos/`:
 
+- **NASA Mission Intelligence Agent**: RAG over NASA mission records with live RAGAS grading
 - **IPEDS-MCP**: MCP server that plugs US college data into Claude
 - **AI Project Manager Agents**: agents that turn a product spec into a plan
 - **CIFAR-10 Image Classifier**: PyTorch CNN, 70.98% test accuracy
