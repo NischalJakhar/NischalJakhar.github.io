@@ -4,6 +4,7 @@ Portfolio site for Nischal Jakhar's AI projects, live at https://nischaljakhar.g
 
 Each project has a short narrated story film in `videos/`:
 
+- **Teaching an LLM a New Skill**: GRPO fine-tuning of Qwen 2.5 3B to count letters step by step
 - **NASA Mission Intelligence Agent**: RAG over NASA mission records with live RAGAS grading
 - **IPEDS-MCP**: MCP server that plugs US college data into Claude
 - **AI Project Manager Agents**: agents that turn a product spec into a plan

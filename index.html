@@ -152,6 +152,11 @@ seg:`<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width
 };
 
 const stories=[
+ {id:'genai',title:'Teaching an LLM a New Skill',video:'videos/genai-story.mp4',poster:'videos/genai-poster.jpg',
+  who:'Qwen 2.5, a 3-billion-parameter model that can write essays but says there is one “g” in “engage”.',
+  built:'A GRPO reinforcement-learning loop that teaches the model to spell a word letter by letter and keep a running count, scored by five reward functions (numbering, spelling, counting, format, final answer). Only a LoRA adapter is trained (3.74% of weights) on one T4 GPU.',
+  result:'Correct answers rose from about 42% in the first 10 steps to about 80% in the second half, peaking at 87%, and the model still answers general questions as before.',
+  tags:['Python','Unsloth','TRL','vLLM','LoRA'],repo:'Generative-AI---Teaching-LLM-a-new-skill',industry:'AI research',ai:['LLM fine-tuning']},
  {id:'nasa',title:'NASA Mission Intelligence Agent',video:'videos/nasa-story.mp4',poster:'videos/nasa-poster.jpg',
   who:'Priya, a space museum guide who needs real answers about Apollo 13, buried in thousands of pages of NASA records.',
   built:'A RAG agent over 12 NASA mission files from Apollo 11, Apollo 13 and Challenger: 17,922 chunks embedded into ChromaDB, retrieval with a mission filter, answers from GPT-4.1-mini with sources, and live RAGAS grading in a Streamlit chat.',
